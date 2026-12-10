@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss">
+  <channel>
+    <title>We Work Remotely: DevOps and Sysadmin Jobs</title>
+    <link>https://weworkremotely.com/categories/remote-devops-sysadmin-jobs.rss</link>
+    <description>We Work Remotely: DevOps and Sysadmin Jobs</description>
+    <language>en-US</language>
+    <ttl>60</ttl>
+    <item>
+      <media:content url="https://wwr-pro.s3.amazonaws.com/logos/0076/4004/logo.gif" type="image/png"/>
+      <title>Knack: Cloud Engineer</title>
+      <region>Anywhere in the World</region>
+      <country></country>
+      <state>North Carolina</state>
+      <skills></skills>
+      <category>DevOps and Sysadmin</category>
+      <type>Full-Time</type>
+      <description>&lt;img src="https://we-work-remotely.imgix.net/logos/0076/4004/logo.gif?ixlib=rails-4.0.0&amp;w=50&amp;h=50&amp;dpr=2&amp;fit=fill&amp;auto=compress" /&gt;
+
+&lt;p&gt;
+  &lt;strong&gt;Headquarters:&lt;/strong&gt; US
+    &lt;br /&gt;&lt;strong&gt;URL:&lt;/strong&gt; &lt;a href="https://knack.com"&gt;https://knack.com&lt;/a&gt;
+&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Location: US Based (Full-Time, Remote) or International Contractor (Full-Time, Remote)&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;If US-Based:&lt;br&gt;This will be a remote position based in the United States. Knack offers a complete benefits package to those working in the United States. Employees must be available during standard US business hours and maintain their primary work location within the US. Any extended time working outside the United States requires prior written approval.&lt;/p&gt;
+&lt;p&gt;International Contractor:&lt;br&gt;This is a full-time, remote position, but candidates must have four hours overlap with Eastern timezone.&lt;/p&gt;
+&lt;h3&gt;Role Overview&lt;/h3&gt;
+&lt;p&gt;Knack runs thousands of customer applications across multiple global regions, including dedicated private environments. As a Cloud Engineer, you’ll own and evolve that infrastructure, harden it to meet SOC 2, HIPAA, and customer security requirements, and build the infrastructure behind our growing AI capabilities.&lt;/p&gt;
+&lt;p&gt;We’re an AI-forward team. You don’t need to type every Terraform block, but you do need to understand what’s happening, direct AI tools well, verify their work, and own the outcome. This role includes a weekly 24/7 on-call rotation.&lt;/p&gt;
+&lt;h3&gt;About Knack&lt;/h3&gt;
+&lt;p&gt;Knack is an AI-powered no-code software development platform enabling organizations to manage, analyze, and share business data. The no-code market is growing at over 30% annually and projected to be almost $200B by 2030. Founded in 2010, Knack has grown into a leading player in the no-code movement, enabling businesses, teams, and individuals to build custom applications without writing a single line of code.&lt;/p&gt;
+&lt;p&gt;Serving a wide range of industries, from healthcare and education to finance and nonprofits, and organizations from small businesses to Fortune 500s, Knack enables users to boost data visibility and streamline operations.&lt;/p&gt;
+&lt;p&gt;To date, the platform has powered 400,000 apps and stored more than 5 billion data records for over 15,000 customers. Its enterprise-grade functionality includes an AI-powered visual builder, robust data structures, user access controls, and automation capabilities, all delivered by a fully remote team committed to trust, continuous improvement, and measurable impact.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&amp;nbsp;&lt;/strong&gt;&lt;/p&gt;
+&lt;h3&gt;Key Responsibilities&lt;/h3&gt;
+&lt;p&gt;Run AWS infrastructure as code, with AI in the loop&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Manage AWS infrastructure through Terraform using our pull-request-based GitOps workflow, and resolve configuration drift across regions.&lt;/li&gt;
+&lt;li&gt;Use AI tools to draft, review, and explain Terraform changes, then verify every plan before it merges. You own every change you approve, regardless of who or what wrote it.&lt;/li&gt;
+&lt;li&gt;Maintain reusable modules and the standards that make AI-generated changes safe and consistent.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Make AWS and Claude work together&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Help design and operate how AI assistants work with our AWS environments, for investigation, analysis, incident triage, and infrastructure changes.&lt;/li&gt;
+&lt;li&gt;Define the IAM roles, permission boundaries, logging, and approval gates that govern what AI tools can see and do.&lt;/li&gt;
+&lt;li&gt;Evaluate AI access for blast radius and auditability.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Implement security controls with our security lead&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Enforce encryption at rest and TLS in transit, tighten IAM and S3 permissions, manage WAF rules and security headers, and rotate secrets.&lt;/li&gt;
+&lt;li&gt;Drive pentest and audit findings to verified fixes in every environment.&lt;/li&gt;
+&lt;li&gt;Secure the AI tooling itself, including agent credentials, secrets handling, MCP server exposure, and prompt injection risk.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Support compliance and audits&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Configure and maintain SOC 2 and HIPAA controls such as log retention, alarms, VPC flow logs, and backups.&lt;/li&gt;
+&lt;li&gt;Ensure AI-assisted changes keep the same review, approval, and audit trail as any other change.&lt;/li&gt;
+&lt;li&gt;Gather audit evidence and help maintain security tooling.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Build monitoring, alerting, and runbooks&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Create dashboards and monitors that catch issues before customers do, and tune noisy alerts.&lt;/li&gt;
+&lt;li&gt;Keep runbooks current and written so that both people and AI assistants can follow them.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Keep systems patched and current&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;Lead OS upgrades, runtime and end-of-life migrations, dependency updates, and certificate renewals.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Operate and scale databases and customer environments&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Tune, resize, and secure databases on multiple platforms.&lt;/li&gt;
+&lt;li&gt;Provision or decommission dedicated customer servers for Sales and Support.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Resolve escalations and automate repeat work&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Troubleshoot production issues for Support, Sales, and Engineering.&lt;/li&gt;
+&lt;li&gt;Replace recurring manual tasks with automation, CI/CD improvements, or self-service tooling, using AI to move faster while verifying what it produces.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Participate in on-call&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;Participate in our weekly 24/7 on-call rotation, responding to production alerts and following up with fixes or runbook updates so the same issue does not repeat.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Qualifications&lt;/h3&gt;
+&lt;p&gt;Experience&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;3-5 years in cloud infrastructure, DevOps, SRE, or platform engineering, including 2+ years working in AWS production environments. Looking for someone who has experience shipping infrastructure changes through code review. Depth matters more than the number.&lt;/li&gt;
+&lt;li&gt;Experience operating a multi-tenant SaaS platform at scale, including participating in a 24/7 on-call rotation.&lt;/li&gt;
+&lt;li&gt;A degree is not required. Demonstrated hands-on experience counts equally.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Technical depth&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Deep AWS knowledge across compute, networking, and security services, such as EC2, ECS/Fargate, Lambda, VPC, IAM, S3, CloudFront, and RDS.&lt;/li&gt;
+&lt;li&gt;Strong Terraform understanding, including module design, state management, and pull-request-based CI/CD workflows. You can read a plan and explain what will be created, changed, or destroyed, and where the risk is.&lt;/li&gt;
+&lt;li&gt;Working knowledge of cloud security fundamentals: least-privilege IAM, encryption in transit and at rest, network security groups and WAFs, secrets management, and vulnerability remediation.&lt;/li&gt;
+&lt;li&gt;Hands-on experience with monitoring and logging tools and building actionable alerts.&lt;/li&gt;
+&lt;li&gt;Experience administering relational and NoSQL databases in production.&lt;/li&gt;
+&lt;li&gt;Solid Linux and container (Docker) fundamentals.&lt;/li&gt;
+&lt;li&gt;Able to read and reason about code and scripts in Python, Go, Bash, or Node.js/TypeScript, including large JavaScript/TypeScript codebases when tracing infrastructure-related bugs. You do not need to write them from scratch.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;How you work with AI&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;Daily, practical use of AI tools like Claude, with the judgment to critically review AI-generated scripts, Terraform, and IAM policies, and accountability for everything you ship.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Preferred Qualifications&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Experience supporting compliance frameworks such as SOC 2, HIPAA, FedRAMP, or ISO 27001, including evidence collection and control implementation.&lt;/li&gt;
+&lt;li&gt;Experience with AWS GovCloud or other regulated or isolated environments.&lt;/li&gt;
+&lt;li&gt;A security certification or equivalent depth, such as AWS Certified Security - Specialty, CompTIA Security+, or CCSP, or experience with SIEM, intrusion detection, or threat modeling.&lt;/li&gt;
+&lt;li&gt;Experience running AI/LLM infrastructure, such as Amazon Bedrock, LLM gateways, vector databases, or MCP servers.&lt;/li&gt;
+&lt;li&gt;Experience governing AI agent access to cloud environments, including scoped IAM roles, session logging, and approval workflows.&lt;/li&gt;
+&lt;li&gt;Familiarity with GitOps tooling for Terraform and CI/CD platforms such as CircleCI, GitHub Actions, or AWS CodeBuild.&lt;/li&gt;
+&lt;li&gt;Experience with data warehouses and pipelines (for example, Redshift and ETL tooling).&lt;/li&gt;
+&lt;li&gt;Kubernetes/EKS experience.&lt;/li&gt;
+&lt;li&gt;Experience at a small or early-stage company where you wore many hats.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;&amp;nbsp;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Interviews will be recorded and transcribed by an AI notetaking tool so our team can focus on the conversation and review it accurately later. Notes are used only for evaluating your application. You can opt out at any time by letting your recruiter know.&lt;/p&gt;
+&lt;p&gt;&amp;nbsp;&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;To apply:&lt;/strong&gt; &lt;a href="https://weworkremotely.com/remote-jobs/knack-cloud-engineer-1?utm_source=rss&amp;amp;utm_medium=feed&amp;amp;utm_campaign=remote-devops-sysadmin-jobs"&gt;https://weworkremotely.com/remote-jobs/knack-cloud-engineer-1?utm_source=rss&amp;amp;utm_medium=feed&amp;amp;utm_campaign=remote-devops-sysadmin-jobs&lt;/a&gt;&lt;/p&gt;
+</description>
+      <pubDate>Tue, 10 Nov 2026 22:32:18 +0000</pubDate>
+      <expires_at>Thu, 10 Dec 2026 22:32:18 +0000</expires_at>
+      <guid>https://weworkremotely.com/remote-jobs/knack-cloud-engineer-1</guid>
+      <link>https://weworkremotely.com/remote-jobs/knack-cloud-engineer-1?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs</link>
+    </item>
+<item>
+      <media:content url="https://wwr-pro.s3.amazonaws.com/logos/0171/5346/logo.gif" type="image/png"/>
+      <title>Ignition, Inc.: MSP Mac Help Desk Guru (work from home)</title>
+      <region>Anywhere in the World</region>
+      <country></country>
+      <state>California</state>
+      <skills>Technical Support, Sys Admin, Cyber Security, Windows/Linux/MacOS, and Endpoint Security</skills>
+      <category>DevOps and Sysadmin</category>
+      <type>Full-Time</type>
+      <description>&lt;img src="https://we-work-remotely.imgix.net/logos/0171/5346/logo.gif?ixlib=rails-4.0.0&amp;w=50&amp;h=50&amp;dpr=2&amp;fit=fill&amp;auto=compress" /&gt;
+
+&lt;p&gt;
+  &lt;strong&gt;Headquarters:&lt;/strong&gt; ignitionit.com
+    &lt;br /&gt;&lt;strong&gt;URL:&lt;/strong&gt; &lt;a href="https://ignitionit.com"&gt;https://ignitionit.com&lt;/a&gt;
+&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Fully Remote · Work from home · Full-time (Eastern or Pacific time zones) · Apple-first&amp;nbsp;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;TL;DR&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;ignitionit.com is a seasoned, Apple-first MSP — in business for almost 30 years — and we're hiring a Help Desk Technician to be the friendly, capable first voice our clients reach when something isn't working. This position is a remote, work-from-home, full-time role.&lt;/p&gt;
+&lt;p&gt;We've written this as a junior-to-mid-level job description because that's where most great people start on our team. But if you're more seasoned — comfortable in identity, MDM, or security work — don't scroll past. We'd be delighted to find someone who can step in higher up the ladder, and we'll happily talk about a more senior scope and comp if that's you.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;What the actual job???&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Unlike many IT shops, we believe that the technology is the tactic. The actual job is making people feel taken care of. One of our core values is “49% tech support, 51% human support.”&lt;/p&gt;
+&lt;p&gt;You'll succeed by configuring devices, resetting access, untangling email, and chasing down the gremlin that's been haunting someone's conference room. But you'll know you succeeded when a client exhales and says, “Thank goodness you're on it!” That Warm Fuzzy Feeling™ is the actual product. The green lights on the dashboard are just how we get there.&lt;/p&gt;
+&lt;p&gt;In a typical week, you might:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;Onboard a new hire at a fast-growing startup: provision their Mac, set up their Google Workspace or Microsoft 365 accounts, enroll the device in MDM, and make sure day one feels effortless.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Offboard a departing employee cleanly — recover the laptop, revoke access, and close the loop so nothing's left dangling. All boxes checked, ticket notated and closed, client followed up with.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Field a "my email stopped working" ticket that turns out to be a DNS thing, a phishing-filter thing, or a "they changed their password on their phone three weeks ago" thing.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Help a family office or RIA get a touchy Zoom Room or conference-room AV setup behaving before a meeting — over the phone.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Triage the queue so phones get answered fast, emails don't rot, and nobody feels forgotten — even when the honest answer is, “We're on it, but here's the realistic timeline."&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;⠀ You'll be the front line: helping with what you can, researching what you can't, and pinging the rest of the team when you're genuinely stuck. That last part is a skill, not a weakness — knowing when to ask is half the job.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;About ignitionit.com&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;We're one of the oldest Apple Technical Partners on the planet, and one of the only certified Apple Premier Partners — that’s kinda like getting knighted by the ghost of Steve Jobs. We started where you’d expect to find Macs (creative agencies, non-profits, education) but our primary clients today are cutting-edge, venture-backed AI SaaS startups, VC and private equity firms, registered investment advisors — many of them operating under stringent compliance expectations (SOC 2, SEC). That means we hold ourselves to a higher standard than the scrappy shop we started as. Polished, reliable, security-minded work is the baseline now — but always with a smile!&lt;/p&gt;
+&lt;p&gt;What hasn't changed: relationships are still our most valuable currency — with clients, with vendors, and with each other. We're a tight, supportive team. We teach each other what we know, cover for each other when life throws a punch, and care a little too much about doing things the right way. We're still a bit weird, and our clients seem to like us that way.&lt;/p&gt;
+&lt;p&gt;We move fast, priorities shift, it’s not always documented (whatever it is), our tool set and list of supported platforms is sprawling, and some days the to-do list is longer than you'd like. If you can stay warm under pressure, create order out of chaos, learn new stuff fast because you love it, and speak up when you need help, you'll thrive here.&lt;/p&gt;
+&lt;p&gt;If you need a rigid, fully-documented, never-changes environment where nobody trusts you with admin access, where you will be micro-managed so you never have to wonder whether or not you’re doing the right thing, this isn't it. You’ll have a ton of independence on our team, and freedom to use your best judgment to get the ball over the finish line, but that also means we expect you to be naturally responsible, honest, and highly accountable — to yourself, your teammates, and the clients. As they say, the price of freedom is eternal vigilance.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;The tech you'll work with (and grow into)&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Day one, you'll be living in:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;Apple at the core — macOS, iOS, Apple Business Manager, and MDM (Jamf / Iru / Intune / Workspace ONE / and more)&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Yes, PCs too — about one-third of our users are driving Windows&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Google Workspace and Microsoft 365 admin consoles&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Identity and access — SSO, MFA, and security keys (Okta, Entra ID, Yubikey, and friends)&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Lots of other security tools — our stack is constantly evolving and may vary from client to client&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;The everyday productivity stack — Slack, Zoom, conference-room AV, networking basics (Meraki), and endpoint tooling&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;⠀ You don't need to know all of this. You need to be the kind of person who wants to. As you grow, there's a clear path into infrastructure administration, project architecture and implementation, and — for the right person — security and compliance work (phishing simulations, endpoint detection, SOC 2 / CIS / SEC readiness, due diligence questionnaire support, etc.). That's where our most senior people live, and it's wide open.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Who we hope you are&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;The hard requirements — we won't move forward unless you:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;Can work standard business hours in Eastern or Pacific time zones (we currently need both)&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Have a quiet home workspace and reliable broadband&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Have proven Apple aptitude — you actually use and like the Apple ecosystem&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Have at least 5 years of IT support experience on the job.&amp;nbsp;&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;⠀ Everything else — and this is the longer list, on purpose. We figure technical skills are teachable; character takes a lot longer. So we're looking for someone who:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;Genuinely cares — about clients, teammates, and doing right by people&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Loves to learn, and proves it in how they spend their time&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Reads, and writes clearly — clear writing is clear thinking, and you'll do a lot of it&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Stays calm and kind with a frustrated person on the other end of the line&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Can tell the difference between good customer service and fantastic customer service, and refuses to settle for the former&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Notices when something's being done inefficiently and fixes it (you may boast about it later, that’s fine)&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Proofreads their own work (yes, we noticed whether you proofread your application)&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Has a sense of humor, and doesn't take themselves too seriously&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Regarding AI&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Our company founder/CEO is headquartered in the Bay Area. We work with innovative, ambitious companies developing AI products. Our team members hold a range of opinions about whether AI is “good or bad” for humans, but at the end of the day, we embrace the plain fact that it is here, we must embrace it to evolve, and our clients increasingly depend on us to help them embrace it, too, to help them evolve and stay competitive.&lt;/p&gt;
+&lt;p&gt;Our CEO's opinion: AI will not replace human labor any time soon; rather, AI is a new opportunity to either (a) get things done faster, or (b) get a much higher quality of output than before. If you’re an AI tinkerer, great! We want to hear how you’re using it and see your latest vibe project. If you’re allergic to AI or have no interest in learning new habits to work effectively with it, this is not the place for you.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Compensation &amp;amp; logistics&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;Base salary: &lt;strong&gt;Applicants outside the USA will be compensated according to your local employment market. &lt;/strong&gt;For applicants closer to the junior side who are located in the USA, $50,000–$65,000/yr, depending on experience level and your local geographical price index. With experience, comp goes up from there. Genuinely experienced, more senior candidates can be slotted higher — let's talk.&amp;nbsp;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Type &amp;amp; location: Full-time, work from home, fully remote. Eastern or Pacific time zones.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Benefits: Medical / dental / vision for the employee, 401(k) with employer contribution, 2 weeks of PTO annually to start, and a stipend for your home internet.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;How to apply&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;The first step is really easy and only takes 10 minutes — no resume, no cover letter, no essays. Here's how:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;Take&lt;a href="https://go.cultureindex.com/p/bLvP56CvGHU"&gt; this online Culture Index assessment &lt;/a&gt;(about 10 minutes): We use it to screen for people whose natural wiring fits how our team works.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;If your profile lines up with what we're looking for, we'll reach out and ask you to complete a 60-minute TestGorilla assessment for critical thinking skills, send us your resume, and maybe a couple of other items.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;From there, we conduct between 2-4 video interviews. One of these might be a live technical assessment.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;If the Culture Index step feels like a strange way to start a job application — that's kind of the point. Remember the phrase Think Different?&lt;/p&gt;
+&lt;p&gt;Ignition is an equal opportunity employer. We welcome and will consider all qualified applicants. Good luck in your search — and may the Force be with you!&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;To apply:&lt;/strong&gt; &lt;a href="https://weworkremotely.com/remote-jobs/ignition-inc-msp-mac-help-desk-guru-work-from-home?utm_source=rss&amp;amp;utm_medium=feed&amp;amp;utm_campaign=remote-devops-sysadmin-jobs"&gt;https://weworkremotely.com/remote-jobs/ignition-inc-msp-mac-help-desk-guru-work-from-home?utm_source=rss&amp;amp;utm_medium=feed&amp;amp;utm_campaign=remote-devops-sysadmin-jobs&lt;/a&gt;&lt;/p&gt;
+</description>
+      <pubDate>Tue, 27 Oct 2026 03:42:29 +0000</pubDate>
+      <expires_at>Sat, 26 Dec 2026 03:42:29 +0000</expires_at>
+      <guid>https://weworkremotely.com/remote-jobs/ignition-inc-msp-mac-help-desk-guru-work-from-home</guid>
+      <link>https://weworkremotely.com/remote-jobs/ignition-inc-msp-mac-help-desk-guru-work-from-home?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-devops-sysadmin-jobs</link>
+    </item></channel></rss>

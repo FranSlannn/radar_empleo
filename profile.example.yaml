@@ -27,6 +27,11 @@ search_terms:
 # Fuentes a desactivar (nombres internos de las fuentes)
 disabled_sources: []
 
+# Semilla remote-es: descubrir automáticamente los tablones ATS de las empresas
+# que contratan 100 % remoto con contrato español (lista pública remote-es/remotes)
+# y fusionarlos con companies.yaml. true = activada; ponlo a false para desactivarla.
+remote_es_seed: true
+
 # Idiomas que hablas
 languages:
   - español

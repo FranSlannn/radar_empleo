@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import json
 import logging
 import os
 from datetime import datetime, timedelta, timezone
@@ -21,7 +22,8 @@ from .db import DB
 from . import matching
 from .filters import cap_score, classify_eligibility, classify_work_mode, local_area_rx, score_job
 from .models import Job
-from .sources import ATS_SOURCES, SOURCES, greenhouse_detail, make_client, valid_slugs
+from .sources import (ATS_SOURCES, SOURCES, fetch_remote_es_boards, greenhouse_detail,
+                      make_client, merge_remote_es_boards, valid_slugs)
 from .sources_es import (CONFIG_SOURCES, PROFILE_SOURCES, SOURCE_ENABLED,  # also registers the Spanish sources
                          linkedin_detail)
 
@@ -83,11 +85,43 @@ def due(db: DB, source: str, every_min: int, force: bool) -> bool:
     return datetime.now(timezone.utc) - datetime.fromisoformat(last) >= timedelta(minutes=every_min)
 
 
+REMOTE_ES_CACHE = "remote_es_boards.json"
+REMOTE_ES_MAX_AGE = timedelta(hours=24)
+
+
+async def _with_remote_es_seed(client, companies: dict, force: bool) -> dict:
+    """Merge the ATS boards linked from remote-es/remotes (companies hiring remote with
+    Spanish contracts) into the configured companies. The board list is cached on disk and
+    refreshed at most once a day; a failed refresh falls back to the cache."""
+    path = ROOT / REMOTE_ES_CACHE
+    boards = None
+    try:
+        cache = json.loads(path.read_text(encoding="utf-8"))
+        boards = cache["boards"]
+        fresh = datetime.now(timezone.utc) - datetime.fromisoformat(cache["fetched_at"]) < REMOTE_ES_MAX_AGE
+        if fresh and not force:
+            return merge_remote_es_boards(companies, boards)
+    except Exception:
+        boards = None
+    try:
+        boards = await fetch_remote_es_boards(client)
+        path.write_text(json.dumps({"fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                    "boards": boards}), encoding="utf-8")
+        log.info("remote-es: boards %s", {k: len(v) for k, v in boards.items()})
+    except Exception as ex:
+        log.warning("remote-es: no se pudo refrescar la semilla (%s); uso la caché si existe", type(ex).__name__)
+        if boards is None:
+            return companies
+    return merge_remote_es_boards(companies, boards)
+
+
 async def fetch_all(client, db: DB, companies: dict, force: bool,
                     profile: dict | None = None) -> tuple[list[Job], list[tuple]]:
     """Returns the jobs and the per-source outcomes. Outcomes are recorded by the caller only
     after the jobs are stored, so an interrupted pass never marks a source as done."""
     profile = profile or {}
+    if profile.get("remote_es_seed", True):
+        companies = await _with_remote_es_seed(client, companies, force)
     jobs: list[Job] = []
     runs: list[tuple] = []
     disabled = set(profile.get("disabled_sources") or [])

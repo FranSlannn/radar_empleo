@@ -363,8 +363,28 @@ async def _fetch_per_slug(client, ats: str, slugs: list[str], url_tpl: str, pars
 
 
 async def fetch_personio(client, slugs):
-    return await _fetch_per_slug(client, "personio", slugs, "https://{slug}.jobs.personio.de/xml",
-                                 parse_personio, as_json=False, params={"language": "es"})
+    # Personio boards live on .jobs.personio.de or .jobs.personio.com depending on the tenant
+    sem = asyncio.Semaphore(6)
+
+    async def one(slug):
+        async with sem:
+            for tld in ("de", "com"):
+                try:
+                    r = await client.get(f"https://{slug}.jobs.personio.{tld}/xml", params={"language": "es"})
+                    r.raise_for_status()
+                    return parse_personio(slug, r.text)
+                except httpx.HTTPStatusError as e:
+                    if e.response.status_code == 404:
+                        continue
+                    log.warning("personio %s: HTTP %s", slug, e.response.status_code)
+                    return []
+                except Exception as e:
+                    log.warning("personio %s: %s", slug, type(e).__name__)
+                    return []
+            log.warning("personio %s: sin board en .de ni .com", slug)
+            return []
+
+    return [j for b in await asyncio.gather(*(one(s) for s in slugs)) for j in b]
 
 
 async def fetch_smartrecruiters(client, slugs):

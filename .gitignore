@@ -5,6 +5,7 @@
 profile.yaml
 companies.yaml
 radar.log
+remote_es_boards.json
 backups/
 models/
 cv/

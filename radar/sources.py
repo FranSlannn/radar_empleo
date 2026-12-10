@@ -521,3 +521,55 @@ _SLUG_RE = re.compile(r"^[a-z0-9_-]+$", re.I)
 
 def valid_slugs(slugs) -> list[str]:
     return [s for s in (slugs or []) if isinstance(s, str) and _SLUG_RE.match(s)]
+
+
+# --- remote-es/remotes seed: companies that hire fully remote with Spanish contracts ---
+# Their README links each company's board; we extract the ATS slugs so Radar polls those
+# boards too. Every company on the list hires from Spain, so eligibility is high-signal.
+
+REMOTE_ES_README = "https://raw.githubusercontent.com/remote-es/remotes/master/README.md"
+
+_REMOTE_ES_PATTERNS = {
+    "greenhouse": re.compile(r"(?:boards|job-boards|boards\.eu)\.greenhouse\.io/([A-Za-z0-9_-]+)"),
+    "lever": re.compile(r"jobs\.lever\.co/([A-Za-z0-9_-]+)"),
+    "ashby": re.compile(r"jobs\.ashbyhq\.com/([A-Za-z0-9_-]+)"),
+    "workable": re.compile(r"apply\.workable\.com/([A-Za-z0-9_-]+)"),
+    # SmartRecruiters company ids keep their case in the API path
+    "smartrecruiters": re.compile(r"(?:careers|jobs)\.smartrecruiters\.com/([A-Za-z0-9_-]+)"),
+    "personio": re.compile(r"([A-Za-z0-9-]+)\.jobs\.personio\.(?:de|com)"),
+}
+_REMOTE_ES_TEAMTAILOR = re.compile(r"([A-Za-z0-9.-]+\.teamtailor\.com)")
+
+
+def parse_remote_es_boards(text: str) -> dict:
+    """ATS slugs linked from the remote-es README, per ATS. Pure: text in, boards out."""
+    boards = {}
+    for ats, rx in _REMOTE_ES_PATTERNS.items():
+        found = rx.findall(text or "")
+        boards[ats] = sorted(set(found)) if ats == "smartrecruiters" else sorted({s.lower() for s in found})
+    boards["teamtailor"] = sorted({h.lower() for h in _REMOTE_ES_TEAMTAILOR.findall(text or "")})
+    return boards
+
+
+async def fetch_remote_es_boards(client: httpx.AsyncClient) -> dict:
+    r = await client.get(REMOTE_ES_README)
+    r.raise_for_status()
+    return parse_remote_es_boards(r.text)
+
+
+def merge_remote_es_boards(companies: dict, boards: dict) -> dict:
+    """Copy of companies with the remote-es slugs merged in (deduped, case-insensitive)."""
+    merged = {k: list(v) if isinstance(v, list) else v for k, v in (companies or {}).items()}
+    for ats in ("greenhouse", "lever", "ashby", "workable", "smartrecruiters", "personio"):
+        have = {str(s).lower() for s in merged.get(ats) or []}
+        add = [s for s in boards.get(ats) or [] if s.lower() not in have]
+        if add:
+            merged[ats] = list(merged.get(ats) or []) + add
+    tt = list(merged.get("teamtailor") or [])
+    have_hosts = {str(e).split("|")[0].strip().lower() for e in tt}
+    for host in boards.get("teamtailor") or []:
+        if host.lower() not in have_hosts:
+            tt.append(f"{host}|{host.split('.')[0].replace('-', ' ').title()}")
+    if tt:
+        merged["teamtailor"] = tt
+    return merged

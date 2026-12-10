@@ -17,6 +17,7 @@ El proyecto combina scraping e integración con APIs, reglas deterministas, scor
 ## Qué hace
 
 - **Recolecta ofertas** desde portales de empleo y tablones ATS de empresas, con fuentes configurables.
+- **Descubre empresas automáticamente** con la semilla [remote-es/remotes](https://github.com/remote-es/remotes): extrae los tablones ATS de las empresas que contratan 100 % remoto con contrato laboral español y los sondea junto a los configurados a mano.
 - **Normaliza y deduplica** anuncios repetidos entre plataformas.
 - **Filtra por elegibilidad**: modalidad, ubicación, salario, seniority, exclusiones y empresas silenciadas.
 - **Puntúa el encaje** mediante reglas transparentes sobre título, habilidades, experiencia y condiciones.
@@ -57,6 +58,15 @@ flowchart LR
 | `radar/web.py` | Panel web FastAPI/Jinja2 |
 | `radar/telegram.py`, `radar/bot.py` | Alertas y comandos de Telegram |
 | `radar/templates/`, `radar/static/` | Interfaz web |
+
+### Fuentes
+
+| Tipo | Fuentes |
+| --- | --- |
+| Portales y agregadores | LinkedIn, Indeed, Glassdoor, InfoJobs, Tecnoempleo, Himalayas, Ticjob, Manfred, Hacker News («Who is hiring?») |
+| Remoto internacional | [We Work Remotely](https://weworkremotely.com/) (RSS por categoría), [Working Nomads](https://www.workingnomads.com/) (API JSON), [Remote OK](https://remoteok.com/) (API JSON), [Remotive](https://remotive.com/) (API JSON), Jobicy |
+| Tablones ATS de empresas | Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Personio, Teamtailor, Workday, SAP SuccessFactors y la API pública de Amazon |
+| Semilla automática | [remote-es/remotes](https://github.com/remote-es/remotes): empresas que contratan remoto con contrato español; sus tablones ATS se descubren y fusionan con `companies.yaml` una vez al día (desactivable con `remote_es_seed: false`) |
 
 ## Stack
 
