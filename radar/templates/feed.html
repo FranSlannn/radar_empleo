@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Ofertas para ti</h1>
+    <p class="muted">Remoto desde España, y presencial o híbrido en tu zona. Ordenadas por encaje con tu perfil.</p>
+  </div>
+</div>
+
+<section class="stats">
+  <div class="card stat"><div class="stat-icon">🎯</div><div><b>{{ stats.compatible }}</b><span>nuevas compatibles</span>
+    {% if stats.below %}<a class="stat-sub" href="/?min_score=0">+{{ stats.below }} por debajo de {{ stats.threshold }}</a>{% endif %}</div></div>
+  <div class="card stat"><div class="stat-icon">⭐</div><div><b>{{ stats.saved }}</b><span>guardadas</span></div></div>
+  <div class="card stat"><div class="stat-icon">🚀</div><div><b>{{ stats.applied }}</b><span>en proceso</span></div></div>
+  <div class="card stat"><div class="stat-icon">📬</div><div><b>{{ stats.today }}</b><span>nuevas hoy</span></div></div>
+</section>
+
+<form class="filters" hx-get="/jobs" hx-target="#list" hx-trigger="change, keyup changed delay:400ms from:input[name=q]">
+  <div class="filter-row">
+    <div class="tabs">
+      {% for v, l in [('new', 'Nuevas'), ('saved', 'Guardadas'), ('active', 'Todas'), ('discarded', 'Descartadas')] %}
+      <label><input type="radio" name="status" value="{{ v }}" {% if f.status == v %}checked{% endif %}><span>{{ l }}</span></label>
+      {% endfor %}
+    </div>
+    <div class="search" style="flex:1; min-width:200px"><input type="search" name="q" placeholder="Buscar puesto, empresa o lugar…" value="{{ f.q }}"></div>
+  </div>
+  <div class="filter-row">
+    <select name="work_mode" aria-label="Modalidad">
+      <option value="">Cualquier modalidad</option>
+      {% for k in ['remote', 'hybrid', 'onsite'] %}<option value="{{ k }}" {% if f.work_mode == k %}selected{% endif %}>{{ MODE_LABEL[k] }}</option>{% endfor %}
+    </select>
+    <select name="eligibility" aria-label="Compatibilidad">
+      <option value="compatible" {% if f.eligibility == 'compatible' %}selected{% endif %}>Compatibles</option>
+      <option value="ok" {% if f.eligibility == 'ok' %}selected{% endif %}>Solo seguras</option>
+      <option value="" {% if not f.eligibility %}selected{% endif %}>Todas</option>
+    </select>
+    <select name="source" aria-label="Fuente">
+      <option value="">Todas las fuentes</option>
+      {% for s in sources %}<option {% if f.source == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+    </select>
+    <label class="range">≥ <output>{{ f.min_score }}</output>
+      <input type="range" name="min_score" min="0" max="100" step="5" value="{{ f.min_score }}"
+             oninput="this.previousElementSibling.value=this.value"></label>
+  </div>
+</form>
+
+<div id="list">{% include "_job_list.html" %}</div>
+{% endblock %}

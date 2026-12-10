@@ -1,0 +1,20 @@
+# Datos y configuración personal (nunca al repo)
+.env
+*.db
+*.db-*
+profile.yaml
+companies.yaml
+radar.log
+backups/
+models/
+cv/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Respaldos
+*.bak
+*.bak-*
+*.pre-*

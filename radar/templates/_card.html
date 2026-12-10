@@ -1,0 +1,38 @@
+{% set s = job.ai_score if job.ai_score is not none else job.score %}
+<article class="card job {% if done %}done{% endif %}">
+  <div class="avatar" style="--h: {{ job.company | hue }}">{{ job.company | initials }}</div>
+  <div class="job-main">
+    <a href="/job?uid={{ job.uid | urlencode }}" class="job-title">{{ job.title }}</a>
+    <div class="job-company">{{ job.company }} · <span class="muted">{{ job.source }} · {{ job.first_seen[:10] }}</span></div>
+    <div class="job-chips">
+      {% if job.work_mode %}<span class="chip">{{ MODE_LABEL[job.work_mode] }}</span>{% endif %}
+      <span class="chip {{ job.eligibility }}" title="{{ job.eligibility_reason }}">{{ job.location | truncate(48) or 'Sin ubicación' }}</span>
+      {% if job.salary_text %}<span class="chip money">💰 {{ job.salary_text | truncate(40) }}</span>
+      {% elif job.salary_max %}<span class="chip money">💰 {{ "{:,}".format(job.salary_min or 0) }}–{{ "{:,}".format(job.salary_max) }}</span>{% endif %}
+    </div>
+    {% if job.ai_summary %}<p class="job-why ai">{{ job.ai_summary }}</p>
+    {% elif job.reasons %}<p class="job-why">{{ job.reasons }}</p>{% endif %}
+  </div>
+  <div class="job-actions">
+    {% if done %}
+      <span class="status-done">{{ STATUS_LABELS[job.status] }}</span>
+    {% else %}
+      <a href="{{ job.url | safe_url }}" target="_blank" rel="noopener" class="btn small ghost" title="Abrir la oferta">Abrir ↗</a>
+      <form hx-post="/status" hx-target="closest article" hx-swap="outerHTML">
+        <input type="hidden" name="uid" value="{{ job.uid }}">
+        <button name="status" value="saved" class="btn icon ghost" title="Guardar">⭐</button>
+        <button name="status" value="applied" class="btn icon ghost" title="Marcar como aplicada">✅</button>
+        <button name="status" value="discarded" class="btn icon ghost" title="Descartar">✖</button>
+      </form>
+      <form hx-post="/mute" hx-target="closest article" hx-swap="outerHTML"
+            hx-confirm="¿Silenciar todas las ofertas de {{ job.company }}?">
+        <input type="hidden" name="company" value="{{ job.company }}">
+        <button class="btn icon ghost" title="Silenciar empresa">🔇</button>
+      </form>
+    {% endif %}
+  </div>
+  <div class="ring {% if s >= 75 %}hi{% elif s >= 55 %}mid{% endif %}" style="--p: {{ s }}"
+       title="{% if job.ai_score is not none %}Puntuación de la IA{% else %}Puntuación por reglas{% endif %}">
+    <span>{{ s }}{% if job.ai_score is not none %}<small>IA</small>{% endif %}</span>
+  </div>
+</article>

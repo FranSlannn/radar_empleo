@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }} — Radar{% endblock %}
+{% block content %}
+{% set s = job.ai_score if job.ai_score is not none else job.score %}
+<p><a href="/">← Volver a ofertas</a></p>
+
+<section class="panel">
+  <div class="detail-head">
+    <div class="avatar big" style="--h: {{ job.company | hue }}">{{ job.company | initials }}</div>
+    <div class="grow">
+      <h1>{{ job.title }}</h1>
+      <div class="job-company">{{ job.company }} · <span class="muted">{{ job.source }} · vista el {{ job.first_seen[:10] }}</span></div>
+      <div class="job-chips">
+        {% if job.work_mode %}<span class="chip">{{ MODE_LABEL[job.work_mode] }}</span>{% endif %}
+        <span class="chip {{ job.eligibility }}">{{ job.location or 'Sin ubicación' }}</span>
+        {% if job.salary_text %}<span class="chip money">💰 {{ job.salary_text }}</span>{% endif %}
+      </div>
+    </div>
+    <div class="ring big {% if s >= 75 %}hi{% elif s >= 55 %}mid{% endif %}" style="--p: {{ s }}">
+      <span>{{ s }}{% if job.ai_score is not none %}<small>IA</small>{% endif %}</span></div>
+  </div>
+  <div class="row-gap" style="margin-top:1rem">
+    <a href="{{ job.url | safe_url }}" target="_blank" rel="noopener" class="btn primary">Ver y aplicar ↗</a>
+  </div>
+</section>
+
+<div class="grid2">
+  <section class="panel">
+    <h3>🎯 Por qué esta puntuación</h3>
+    {% if job.ai_summary %}<div class="ai-box">✨ {{ job.ai_summary }}</div>{% endif %}
+    <p class="muted">Reglas ({{ job.score }}): {{ job.reasons or '—' }}</p>
+    <p class="muted">Elegibilidad: {{ job.eligibility_reason }}</p>
+  </section>
+  <section class="panel">
+    <h3>📌 Estado: {{ STATUS_LABELS[job.status] }}</h3>
+    <form method="post" action="/status" class="status-buttons">
+      <input type="hidden" name="uid" value="{{ job.uid }}">
+      <input type="hidden" name="view" value="detail">
+      {% for st in statuses %}
+      <button name="status" value="{{ st }}" class="btn small ghost" aria-pressed="{{ 'true' if st == job.status else 'false' }}">{{ STATUS_LABELS[st] }}</button>
+      {% endfor %}
+    </form>
+    {% if history %}
+    <ul class="history">{% for h in history %}<li>{{ h.changed_at[:16] | replace('T', ' ') }} → {{ STATUS_LABELS[h.status] }}</li>{% endfor %}</ul>
+    {% endif %}
+    <form method="post" action="/notes">
+      <input type="hidden" name="uid" value="{{ job.uid }}">
+      <label>Notas<textarea name="notes" rows="4" placeholder="Contacto, fechas, impresiones…">{{ job.notes or '' }}</textarea></label>
+      <button class="btn small">Guardar notas</button>
+    </form>
+  </section>
+</div>
+
+<section class="panel">
+  <h3>📄 Descripción</h3>
+  <div class="description">{{ job.description or 'Sin descripción guardada: se rellenará la próxima vez que aparezca en una búsqueda.' }}</div>
+</section>
+{% endblock %}

@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block title %}Perfil — Radar{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Perfil</h1><p class="muted">Tus CVs y preferencias. Todo lo que cambies aquí se aplica en la siguiente búsqueda.</p></div>
+</div>
+{% if saved %}<div class="notice ok">✅ Guardado. Se aplica en la próxima pasada.</div>{% endif %}
+{% if request.query_params.get('cv') %}<div class="notice ok">✅ CV procesado.</div>{% endif %}
+{% if err %}<div class="notice warn">⚠️ {{ err }}</div>{% endif %}
+
+<section id="cv" style="margin-bottom:1.4rem">
+  <h2 style="margin-bottom:.8rem">Tus CVs</h2>
+  {% if not ai_on %}
+  <div class="notice warn">✨ IA desactivada: añade <code>ANTHROPIC_API_KEY</code> o <code>GEMINI_API_KEY</code> a <code>.env</code> y reinicia
+    para que lea tus CVs y puntúe las ofertas comparándolas con ellos.</div>
+  {% endif %}
+  <div class="cv-grid">
+  {% for lang, label in [('es', '🇪🇸 Español'), ('en', '🇬🇧 English')] %}
+    {% set c = cvs[lang] %}
+    {% set ex = c.extracted if c else {} %}
+    <article class="card cv-card">
+      <header><h3 style="margin:0">{{ label }}</h3>
+        {% if ex and ex.reviewed %}<span class="chip ok">✔ Revisado</span>
+        {% elif ex and ex.skills %}<span class="chip maybe">Pendiente de revisar</span>
+        {% elif c %}<span class="chip">Sin analizar</span>{% endif %}</header>
+
+      {% if c %}
+      <div class="cv-file">📄 <span style="flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap">{{ c.filename }}</span>
+        <span class="muted">{{ c.text | length }} caracteres · {{ c.uploaded_at[:10] }}</span></div>
+      {% endif %}
+
+      {% if ex and ex.skills %}
+        <p class="muted" style="margin:0">{{ ex.summary }}</p>
+        <div class="tags">
+          <span class="chip">{{ ex.years_experience }} años</span><span class="chip">{{ ex.seniority }}</span>
+          {% for l in ex.languages or [] %}<span class="chip">{{ l }}</span>{% endfor %}
+          {% for cert in ex.certifications or [] %}<span class="chip money">{{ cert }}</span>{% endfor %}
+        </div>
+        <form method="post" action="/cv/apply">
+          <input type="hidden" name="lang" value="{{ lang }}">
+          <label>Puestos (inglés)<textarea name="titles_en" rows="2">{{ ex.titles_en | join(', ') }}</textarea></label>
+          <label>Puestos (español)<textarea name="titles_es" rows="2">{{ ex.titles_es | join(', ') }}</textarea></label>
+          <label>Skills detectadas<textarea name="skills" rows="3">{{ ex.skills | join(', ') }}</textarea>
+            <small>Corrige lo que haga falta: se añade a tus puestos y skills de abajo.</small></label>
+          <button class="btn primary small">{% if ex.reviewed %}Volver a aplicar{% else %}✅ Revisado: añadir a mi perfil{% endif %}</button>
+        </form>
+      {% endif %}
+
+      <form method="post" action="/cv" enctype="multipart/form-data" class="cv-upload">
+        <input type="hidden" name="lang" value="{{ lang }}">
+        <label class="drop">
+          <input type="file" name="file" accept=".pdf,.docx,.txt" required onchange="this.form.submit()">
+          {% if c %}Arrastra aquí un CV nuevo o <b>elige un archivo</b> para reemplazarlo{% else %}Arrastra tu CV aquí o <b>elige un archivo</b><br><span class="muted">PDF, DOCX o TXT</span>{% endif %}
+        </label>
+      </form>
+
+      {% if c %}
+      <div class="row-gap">
+        {% if ai_on %}
+        <form method="post" action="/cv/analyze"><input type="hidden" name="lang" value="{{ lang }}">
+          <button class="btn small {% if not (ex and ex.skills) %}primary{% else %}ghost{% endif %}">✨ {% if ex and ex.skills %}Volver a analizar{% else %}Analizar con IA{% endif %}</button></form>
+        {% endif %}
+        <form method="post" action="/cv/delete" onsubmit="return confirm('¿Borrar este CV?')"><input type="hidden" name="lang" value="{{ lang }}">
+          <button class="btn small danger">Borrar</button></form>
+      </div>
+      {% endif %}
+    </article>
+  {% endfor %}
+  </div>
+</section>
+
+<form method="post" action="/perfil">
+<section class="panel">
+  <h3>🧑‍💻 Tu experiencia</h3>
+  <p class="muted">Se usa en la nota gratis (años que piden, nivel, idiomas). Si la IA lee tu CV, rellena lo que dejes vacío.</p>
+  <div class="grid2">
+    <label>Años de experiencia
+      <input type="number" name="years_experience" min="0" max="50" value="{{ p.years_experience or '' }}" placeholder="p. ej. 5"></label>
+    <label>Nivel
+      <select name="seniority">
+        {% for v, l in [('', '— sin indicar —'), ('junior', 'Junior'), ('mid', 'Intermedio (mid)'), ('senior', 'Senior')] %}
+        <option value="{{ v }}" {% if (p.seniority or '') == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
+      </select></label>
+  </div>
+  <label>Idiomas que hablas<input name="languages" value="{{ (p.languages or []) | join(', ') }}" placeholder="español nativo, english b2">
+    <small>Si una oferta exige un idioma que no está aquí (alemán, francés…), baja mucho su nota.</small></label>
+</section>
+<section class="panel">
+  <h3>🎯 Qué buscas</h3>
+  <label>Puestos que buscas <small style="display:inline">(palabras del título, separadas por comas)</small>
+    <textarea name="title_keywords" rows="3">{{ (p.title_keywords or []) | join(', ') }}</textarea></label>
+  <label>Tus skills<textarea name="skills" rows="3">{{ (p.skills or []) | join(', ') }}</textarea></label>
+  <label>Excluir títulos que contengan<textarea name="exclude_title" rows="2">{{ (p.exclude_title or []) | join(', ') }}</textarea></label>
+  <label>Búsquedas en InfoJobs, Indeed, LinkedIn y Glassdoor
+    <textarea name="search_terms" rows="2">{{ (p.search_terms or []) | join(', ') }}</textarea></label>
+</section>
+<section class="panel">
+  <h3>📍 Zona, avisos e IA</h3>
+  <div class="grid2">
+    <label>Acepto presencial o híbrido en
+      <input name="accept_onsite_in" value="{{ (p.accept_onsite_in or []) | join(', ') }}" placeholder="madrid, toledo">
+      <small>Cada zona se expande con el gazetteer de filtros si existe (p. ej. «madrid» = Comunidad de Madrid). El remoto desde tu país se acepta siempre.</small></label>
+    <label>Fuentes desactivadas
+      <input name="disabled_sources" value="{{ (p.disabled_sources or []) | join(', ') }}" placeholder="glassdoor, hn…"></label>
+    <label>Afinidad mínima para avisar por Telegram
+      <input type="number" name="notify_threshold" min="0" max="100" value="{{ p.notify_threshold or 75 }}"></label>
+    <label>Salario mínimo (€/año)
+      <input type="number" name="min_salary_eur" min="0" step="1000" value="{{ p.min_salary_eur or 0 }}"></label>
+    <label>Ofertas que revisa la IA al día
+      <input type="number" name="ai_daily_top" min="0" max="500" value="{{ p.ai_daily_top or 20 }}">
+      <small>Solo las mejores según la nota gratis. Con Gemini gratis, 20 sobra.</small></label>
+    <label>Tope de gasto de IA al mes ($)
+      <input type="number" name="ai_monthly_budget_usd" min="0" step="1" value="{{ p.ai_monthly_budget_usd or 10 }}"></label>
+  </div>
+  <button class="btn primary">Guardar perfil</button>
+</section>
+</form>
+
+<section class="panel">
+  <h3>🔇 Empresas silenciadas</h3>
+  <div class="muted-list">
+  {% for c in muted %}
+    <form method="post" action="/unmute"><input type="hidden" name="company" value="{{ c }}">{{ c }} <button class="btn ghost">Reactivar</button></form>
+  {% else %}
+    <p class="muted">Ninguna. Usa 🔇 en una oferta para dejar de ver una empresa.</p>
+  {% endfor %}
+  </div>
+</section>
+
+<script>
+  // drag & drop onto the CV boxes
+  document.querySelectorAll('.drop').forEach(function (zone) {
+    var input = zone.querySelector('input[type=file]');
+    ['dragenter', 'dragover'].forEach(function (e) { zone.addEventListener(e, function (ev) { ev.preventDefault(); zone.classList.add('over'); }); });
+    ['dragleave', 'drop'].forEach(function (e) { zone.addEventListener(e, function (ev) { ev.preventDefault(); zone.classList.remove('over'); }); });
+    zone.addEventListener('drop', function (ev) {
+      if (ev.dataTransfer.files.length) { input.files = ev.dataTransfer.files; input.form.submit(); }
+    });
+  });
+</script>
+{% endblock %}

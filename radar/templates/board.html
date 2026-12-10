@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Mis candidaturas</h1>
+    <p class="muted">Mueve cada oferta de columna con el selector. Guarda ofertas con ⭐ desde el feed o desde Telegram.</p></div>
+</div>
+<div class="board">
+  {% for st in PIPELINE %}
+  <section class="col col-{{ st }}">
+    <h3>{{ STATUS_LABELS[st] }} <span class="count">{{ cols[st] | length }}</span></h3>
+    {% for job in cols[st] %}
+    <div class="mini">
+      <div class="mini-top">
+        <div class="avatar" style="--h: {{ job.company | hue }}">{{ job.company | initials }}</div>
+        <div style="min-width:0"><a href="/job?uid={{ job.uid | urlencode }}">{{ job.title }}</a>
+          <div class="muted">{{ job.company }}{% if job.status_changed_at %} · {{ job.status_changed_at[:10] }}{% endif %}</div></div>
+      </div>
+      <form method="post" action="/status">
+        <input type="hidden" name="uid" value="{{ job.uid }}">
+        <input type="hidden" name="view" value="board">
+        <select name="status" onchange="this.form.submit()" aria-label="Mover a">
+          {% for s2 in PIPELINE + ['discarded'] %}
+          <option value="{{ s2 }}" {% if s2 == st %}selected{% endif %}>{{ STATUS_LABELS[s2] }}</option>
+          {% endfor %}
+        </select>
+      </form>
+    </div>
+    {% else %}
+    <p class="muted" style="text-align:center; margin-top:2rem">Vacío</p>
+    {% endfor %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Fuentes e IA — Radar{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Fuentes e IA</h1><p class="muted">Dónde buscamos, cómo va cada fuente y la IA que puntúa las ofertas.</p></div>
+  <form method="post" action="/fuentes/buscar"><button class="btn primary">🔄 Buscar ahora</button></form>
+</div>
+{% if request.query_params.get('buscando') %}
+<div class="notice">Búsqueda lanzada. Tarda unos minutos (LinkedIn e Indeed van despacio a propósito); recarga para ver el resultado.</div>
+{% endif %}
+
+<section class="panel" id="ia">
+  <h3>✨ Cómo se puntúa</h3>
+  <p class="muted">1) Nota local gratis para todas las ofertas: requisitos que cumples, años, idiomas, nivel y parecido con tu CV.
+    2) La IA solo revisa las <b>{{ ai_top }}</b> mejores del día (nota local ≥ {{ ai_min }}). 3) A Telegram solo llegan las de afinidad alta.</p>
+  <div class="row-gap" style="margin-bottom:1rem">
+    {% if rs.running %}
+      <span hx-get="/fuentes" hx-select="#ia" hx-target="#ia" hx-swap="outerHTML" hx-trigger="every 3s">⏳ Recalculando notas… {{ rs.done }} / {{ rs.total }}</span>
+    {% else %}
+      <form method="post" action="/recalcular"><button class="btn ghost small">🔁 Recalcular notas de las ofertas guardadas</button></form>
+      {% if rs.message %}<span class="muted">Última vez: {{ rs.message }}</span>{% endif %}
+    {% endif %}
+  </div>
+  {% if not ai_avail %}
+    <div class="notice warn">IA desactivada. Añade a <code>.env</code> la clave <code>ANTHROPIC_API_KEY</code> (Claude) y/o
+      <code>GEMINI_API_KEY</code> (Gemini, gratis) y reinicia el radar.</div>
+  {% else %}
+    <div class="grid2">
+      <div>
+        <p><b>En uso:</b> {{ ai_provider }}</p>
+        <p class="muted">Este mes: {{ ai.calls }} análisis · ${{ ai.cost_usd }} de {{ budget }} $ de tope</p>
+        <div class="progress"><div style="width: {{ [100, (ai.cost_usd / (budget or 1) * 100) | round] | min }}%"></div></div>
+      </div>
+      <div hx-get="/fuentes" hx-select="#bf" hx-target="#bf" hx-swap="outerHTML" {% if bf.running %}hx-trigger="every 5s"{% endif %}>
+        <div id="bf">
+          {% if bf.running %}
+            <p><b>Puntuando ofertas guardadas…</b> {{ bf.done }} / {{ bf.total }}</p>
+            <div class="progress"><div style="width: {{ ((bf.done / (bf.total or 1)) * 100) | round }}%"></div></div>
+          {% else %}
+            <p>IA hoy: <b>{{ ai_today }} / {{ ai_top }}</b> · <b>{{ ai_pending }}</b> ofertas guardadas con nota ≥ {{ ai_min }} esperando revisión.</p>
+            {% if bf.message %}<p class="muted">Última vez: {{ bf.message }}</p>{% endif %}
+            {% if not has_cvs %}<p class="muted">Sube tus CVs en <a href="/perfil#cv">Perfil</a> primero.</p>
+            {% elif ai_pending %}
+            <form method="post" action="/ai/backfill"><button class="btn primary small">✨ Revisar con IA las mejores guardadas</button></form>
+            {% endif %}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <h3>📡 Fuentes</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Fuente</th><th>Cada</th><th>Última pasada</th><th>Ofertas</th><th>Estado</th></tr></thead>
+    <tbody>
+    {% for name, every, r in rows %}
+      <tr>
+        <td><b>{{ name }}</b></td>
+        <td class="muted">{{ every }} min</td>
+        <td class="muted">{{ (r.last_run or '—')[:16] | replace('T', ' ') if r else '—' }}</td>
+        <td>{{ r.last_count if r and r.last_count is not none else '—' }}</td>
+        <td>
+          {% if not r %}<span class="dot"></span><span class="muted">pendiente</span>
+          {% elif r.consecutive_failures >= 3 %}<span class="dot bad"></span>{{ r.consecutive_failures }} fallos
+          {% elif r.consecutive_failures %}<span class="dot warn"></span>{{ r.consecutive_failures }} fallo(s)
+          {% elif r.last_error %}<span class="dot warn"></span>parcial
+          {% else %}<span class="dot ok"></span>OK{% endif %}
+          {% if r and r.last_error %}<br><small class="muted">{{ r.last_error }}</small>{% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="muted" style="margin-top:.6rem">Horas en UTC. InfoJobs se activa al añadir sus claves en <code>.env</code>.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+# Empresas con tablones públicos de empleo que Radar consulta directamente.
+# Copia este archivo como companies.yaml en el directorio de datos y añade
+# las empresas que te interesen. El "slug" es la parte de la URL de su
+# página de empleo. Un slug que no exista se ignora con un aviso en el log.
+#
+#   Greenhouse:      boards.greenhouse.io/<slug>
+#   Lever:           jobs.lever.co/<slug>
+#   Ashby:           jobs.ashbyhq.com/<slug>
+#   Workable:        apply.workable.com/<slug>
+#   SmartRecruiters: jobs.smartrecruiters.com/<slug>
+#   Personio:        <slug>.jobs.personio.de
+#   Workday:         "tenant|wdN|site"        (ej. "empresa|wd1|EmpresaCareers")
+#   SuccessFactors:  "host|locale|Nombre"     (ej. "careers.empresa.example|es_ES|Empresa")
+
+greenhouse:
+  - cloudflare
+  - canonical
+
+lever: []
+
+ashby: []
+
+workable: []
+
+smartrecruiters: []
+
+personio: []
+
+workday: []
+
+successfactors: []
+
+teamtailor: []

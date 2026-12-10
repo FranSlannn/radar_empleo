@@ -1,0 +1,47 @@
+# Perfil de búsqueda de ejemplo. Copia este archivo como profile.yaml en el
+# directorio de datos y ajústalo a tu caso (o edítalo desde el panel web).
+# Todos los valores son ficticios.
+
+# Palabras que deben aparecer en el título de la oferta
+title_keywords:
+  - linux
+  - systems
+
+# Skills que ya tienes (se usan para puntuar el encaje)
+skills:
+  - linux
+  - bash
+
+# Títulos a excluir siempre
+exclude_title:
+  - comercial
+
+# Zonas donde aceptas trabajo presencial/híbrido (el remoto se acepta siempre)
+accept_onsite_in:
+  - madrid
+
+# Términos extra de búsqueda en los portales
+search_terms:
+  - administrador de sistemas
+
+# Fuentes a desactivar (nombres internos de las fuentes)
+disabled_sources: []
+
+# Idiomas que hablas
+languages:
+  - español
+
+# junior | mid | senior
+seniority: mid
+
+# Salario mínimo anual en euros (0 = sin mínimo)
+min_salary_eur: 0
+
+# Score mínimo para enviar alerta por Telegram
+notify_threshold: 65
+
+# Presupuesto mensual de IA en USD y tope de ofertas puntuadas con IA al día
+ai_monthly_budget_usd: 5
+ai_daily_top: 50
+
+years_experience: 3

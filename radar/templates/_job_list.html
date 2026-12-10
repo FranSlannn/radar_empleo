@@ -1,0 +1,10 @@
+{% for job in jobs %}
+  {% include "_card.html" %}
+{% else %}
+  <div class="empty"><div class="empty-icon">🔭</div><p>No hay ofertas con estos filtros.<br><span class="muted">Prueba a bajar la puntuación mínima o cambiar de pestaña.</span></p></div>
+{% endfor %}
+{% if jobs | length == 50 %}
+  <button class="btn ghost more"
+          hx-get="/jobs?status={{ f.status }}&min_score={{ f.min_score }}&eligibility={{ f.eligibility }}&work_mode={{ f.work_mode }}&source={{ f.source }}&q={{ f.q | urlencode }}&offset={{ f.offset + 50 }}"
+          hx-swap="outerHTML">Cargar más</button>
+{% endif %}
