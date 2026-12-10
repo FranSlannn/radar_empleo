@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Panel demo de Radar de Empleo</title>
+  <desc id="desc">Ilustración del panel con ofertas ficticias, puntuaciones de encaje y estadísticas de ejemplo.</desc>
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#22c55e"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#141832" flood-opacity="0.10"/>
+    </filter>
+    <style>
+      .bg{fill:#f5f6fa}.surface{fill:#fff}.surface2{fill:#f0f2f8}.border{stroke:#e4e7ef}.text{fill:#1c2033}.muted{fill:#6b7185}.primary{fill:#4f46e5}.good{fill:#16a34a}.mid{fill:#d97706}
+      text{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}.h1{font-size:34px;font-weight:750}.h2{font-size:22px;font-weight:700}.jobtitle{font-size:21px;font-weight:700}.small{font-size:15px}.tiny{font-size:13px}.statnum{font-size:30px;font-weight:780}.score{font-size:22px;font-weight:800}.chiptext{font-size:13px;font-weight:600}
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#f5f6fa"/>
+  <rect x="0" y="0" width="1200" height="76" fill="#ffffff"/>
+  <line x1="0" y1="76" x2="1200" y2="76" stroke="#e4e7ef"/>
+  <rect x="64" y="20" width="38" height="38" rx="11" fill="url(#brand)"/>
+  <circle cx="83" cy="39" r="11" fill="none" stroke="#fff" stroke-width="3"/><circle cx="83" cy="39" r="3" fill="#fff"/>
+  <text x="116" y="48" class="text h2">Radar de empleo</text>
+  <rect x="690" y="20" width="96" height="38" rx="11" fill="#eef0ff"/><text x="714" y="45" class="primary small" font-weight="700">Ofertas</text>
+  <text x="812" y="45" class="muted small">Candidaturas</text>
+  <text x="952" y="45" class="muted small">Fuentes</text>
+  <text x="1040" y="45" class="muted small">Perfil</text>
+
+  <text x="64" y="132" class="text h1">Ofertas con mejor encaje</text>
+  <text x="64" y="162" class="muted small">Datos de demostración · empresas y cifras ficticias</text>
+  <rect x="930" y="104" width="206" height="46" rx="12" fill="#4f46e5"/>
+  <text x="966" y="134" fill="#fff" class="small" font-weight="700">Actualizar fuentes</text>
+
+  <g filter="url(#shadow)">
+    <rect x="64" y="190" width="248" height="104" rx="16" fill="#fff"/>
+    <rect x="336" y="190" width="248" height="104" rx="16" fill="#fff"/>
+    <rect x="608" y="190" width="248" height="104" rx="16" fill="#fff"/>
+    <rect x="880" y="190" width="256" height="104" rx="16" fill="#fff"/>
+  </g>
+  <rect x="88" y="216" width="48" height="48" rx="13" fill="#eef0ff"/><text x="101" y="249" class="primary h2">▦</text>
+  <text x="154" y="235" class="text statnum">1.284</text><text x="154" y="261" class="muted tiny">ofertas analizadas</text>
+  <rect x="360" y="216" width="48" height="48" rx="13" fill="#e8f7ee"/><text x="374" y="249" class="good h2">✓</text>
+  <text x="426" y="235" class="text statnum">86</text><text x="426" y="261" class="muted tiny">encajes altos</text>
+  <rect x="632" y="216" width="48" height="48" rx="13" fill="#fdf3e2"/><text x="646" y="249" class="mid h2">★</text>
+  <text x="698" y="235" class="text statnum">12</text><text x="698" y="261" class="muted tiny">guardadas</text>
+  <rect x="904" y="216" width="48" height="48" rx="13" fill="#eef0ff"/><text x="918" y="249" class="primary h2">↗</text>
+  <text x="970" y="235" class="text statnum">23</text><text x="970" y="261" class="muted tiny">fuentes activas</text>
+
+  <g filter="url(#shadow)">
+    <rect x="64" y="324" width="1072" height="118" rx="16" fill="#fff"/>
+    <rect x="64" y="458" width="1072" height="118" rx="16" fill="#fff"/>
+    <rect x="64" y="592" width="1072" height="118" rx="16" fill="#fff"/>
+  </g>
+
+  <!-- Job 1 -->
+  <rect x="92" y="358" width="54" height="54" rx="14" fill="#e0e7ff"/><text x="104" y="393" fill="#4338ca" class="h2">NC</text>
+  <text x="168" y="366" class="text jobtitle">Administrador de Sistemas Linux</text>
+  <text x="168" y="392" class="muted small">Nimbus Cloud · Remoto · UE</text>
+  <rect x="168" y="402" width="82" height="24" rx="12" fill="#e8f7ee"/><text x="183" y="419" class="good chiptext">RHEL</text>
+  <rect x="258" y="402" width="116" height="24" rx="12" fill="#f0f2f8"/><text x="276" y="419" class="muted chiptext">Apache/Tomcat</text>
+  <rect x="382" y="402" width="92" height="24" rx="12" fill="#f0f2f8"/><text x="400" y="419" class="muted chiptext">Nagios</text>
+  <circle cx="1060" cy="383" r="31" fill="none" stroke="#e4e7ef" stroke-width="7"/>
+  <path d="M1060 352a31 31 0 1 1-22 54" fill="none" stroke="#16a34a" stroke-width="7" stroke-linecap="round"/>
+  <text x="1043" y="391" class="good score">92</text>
+
+  <!-- Job 2 -->
+  <rect x="92" y="492" width="54" height="54" rx="14" fill="#dcfce7"/><text x="105" y="527" fill="#15803d" class="h2">AS</text>
+  <text x="168" y="500" class="text jobtitle">Site Reliability Engineer</text>
+  <text x="168" y="526" class="muted small">Acme Systems · Híbrido · Ciudad demo</text>
+  <rect x="168" y="536" width="88" height="24" rx="12" fill="#e8f7ee"/><text x="184" y="553" class="good chiptext">Linux</text>
+  <rect x="264" y="536" width="92" height="24" rx="12" fill="#f0f2f8"/><text x="282" y="553" class="muted chiptext">Grafana</text>
+  <rect x="364" y="536" width="82" height="24" rx="12" fill="#fdf3e2"/><text x="382" y="553" class="mid chiptext">Docker</text>
+  <circle cx="1060" cy="517" r="31" fill="none" stroke="#e4e7ef" stroke-width="7"/>
+  <path d="M1060 486a31 31 0 1 1-29 42" fill="none" stroke="#16a34a" stroke-width="7" stroke-linecap="round"/>
+  <text x="1043" y="525" class="good score">84</text>
+
+  <!-- Job 3 -->
+  <rect x="92" y="626" width="54" height="54" rx="14" fill="#fef3c7"/><text x="105" y="661" fill="#b45309" class="h2">DP</text>
+  <text x="168" y="634" class="text jobtitle">Técnico de Soporte N2</text>
+  <text x="168" y="660" class="muted small">DataWorks · Remoto · UE</text>
+  <rect x="168" y="670" width="76" height="24" rx="12" fill="#f0f2f8"/><text x="185" y="687" class="muted chiptext">ITSM</text>
+  <rect x="252" y="670" width="96" height="24" rx="12" fill="#f0f2f8"/><text x="270" y="687" class="muted chiptext">Windows</text>
+  <rect x="356" y="670" width="104" height="24" rx="12" fill="#eef0ff"/><text x="373" y="687" class="primary chiptext">ServiceNow</text>
+  <circle cx="1060" cy="651" r="31" fill="none" stroke="#e4e7ef" stroke-width="7"/>
+  <path d="M1060 620a31 31 0 1 0 27 46" fill="none" stroke="#d97706" stroke-width="7" stroke-linecap="round"/>
+  <text x="1043" y="659" class="mid score">76</text>
+</svg>
